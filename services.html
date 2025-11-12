@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services – Velarion</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* ========================================
+           GENERAL STYLES
+           ======================================== */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #000;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-color: #ffffff;
+        }
+
+        /* ========================================
+           DARK THEME STYLES
+           ======================================== */
+        body.dark-theme {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        body.dark-theme .bg-light {
+            background-color: #2d2d2d !important;
+        }
+
+        body.dark-theme .section-bg {
+            background-color: #2d2d2d !important;
+        }
+
+        body.dark-theme .navbar-light {
+            background-color: #2d2d2d !important;
+        }
+
+        body.dark-theme .navbar-light .navbar-brand,
+        body.dark-theme .navbar-light .nav-link {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .card {
+            background-color: #2d2d2d;
+            color: #ffffff;
+            border-color: #444;
+        }
+
+        body.dark-theme .service-card:hover {
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+
+        body.dark-theme .footer-main {
+            background-color: #0d0d0d !important;
+        }
+
+        /* ========================================
+           NAVBAR BRAND
+           ======================================== */
+        .navbar-brand {
+            font-size: 1.8rem;
+        }
+
+        /* ========================================
+           THEME TOGGLE BUTTON
+           ======================================== */
+        #themeToggle {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        #themeToggle:hover {
+            transform: rotate(20deg);
+        }
+
+        body.dark-theme #themeToggle {
+            background-color: #ffd700;
+            border-color: #ffd700;
+            color: #000;
+        }
+
+        /* ========================================
+           FAVORITES BADGE
+           ======================================== */
+        #favCount {
+            font-size: 0.7rem;
+        }
+
+        /* ========================================
+           SERVICE CARDS
+           ======================================== */
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-theme .service-icon {
+            color: #ffd700;
+        }
+
+        .pricing-card {
+            border: 2px solid #007bff;
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        body.dark-theme .pricing-card.featured {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
+            color: #000;
+        }
+
+        /* ========================================
+           SMOOTH TRANSITIONS
+           ======================================== */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-light border-bottom header-main">
+        <nav class="navbar navbar-expand-lg navbar-light container">
+            <a class="navbar-brand fw-bold" href="index.html">Velarion</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="models.html">Models</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="favorites.html">
+                            <i class="bi bi-heart-fill"></i> Favorites <span id="favCount" class="badge bg-danger">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <button id="themeToggle" class="btn btn-outline-secondary btn-sm ms-2">
+                            <i class="bi bi-moon-fill"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="py-5 bg-light section-bg text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Our Services</h1>
+            <p class="lead">Premium care for your premium vehicle</p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">What We Offer</h2>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <i class="bi bi-tools service-icon"></i>
+                        <h4 class="fw-bold">Premium Maintenance</h4>
+                        <p>Expert care with certified technicians using genuine parts. Regular service packages available.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Oil & Filter Changes</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Brake Inspections</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Tire Rotation & Balance</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Full Diagnostics</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <i class="bi bi-star service-icon"></i>
+                        <h4 class="fw-bold">Custom Upgrades</h4>
+                        <p>Personalize your vehicle with exclusive modifications and performance enhancements.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Performance Tuning</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Interior Customization</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Audio Systems</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Body Kits & Styling</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <i class="bi bi-car-front service-icon"></i>
+                        <h4 class="fw-bold">Luxury Rentals</h4>
+                        <p>Experience our vehicles for special occasions, business trips, or extended test drives.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Daily & Weekly Rates</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Chauffeur Services</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Airport Pickup</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Special Events</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <i class="bi bi-shield-check service-icon"></i>
+                        <h4 class="fw-bold">Extended Warranty</h4>
+                        <p>Protect your investment with comprehensive warranty coverage beyond the standard period.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Powertrain Coverage</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Roadside Assistance</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Rental Reimbursement</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Trip Interruption</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <i class="bi bi-paint-bucket service-icon"></i>
+                        <h4 class="fw-bold">Detailing & Care</h4>
+                        <p>Professional detailing services to keep your vehicle looking showroom new.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Paint Correction</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Ceramic Coating</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Interior Deep Clean</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Leather Treatment</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <i class="bi bi-credit-card service-icon"></i>
+                        <h4 class="fw-bold">Financing Options</h4>
+                        <p>Flexible financing solutions tailored to your needs with competitive rates.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Low APR Financing</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Lease Programs</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Trade-In Evaluation</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Pre-Approval</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="py-5 bg-light section-bg">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">Maintenance Packages</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="card pricing-card h-100 p-4 text-center">
+                        <h4 class="fw-bold">Basic</h4>
+                        <h2 class="display-4 fw-bold text-primary">$299</h2>
+                        <p class="text-muted">per year</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">✓ 2 Oil Changes</li>
+                            <li class="mb-2">✓ Tire Rotation</li>
+                            <li class="mb-2">✓ Multi-Point Inspection</li>
+                            <li class="mb-2">✓ Fluid Top-Offs</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-outline-primary mt-3">Select Plan</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card pricing-card featured h-100 p-4 text-center">
+                        <span class="badge bg-warning text-dark mb-2">MOST POPULAR</span>
+                        <h4 class="fw-bold">Premium</h4>
+                        <h2 class="display-4 fw-bold">$599</h2>
+                        <p>per year</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">✓ 4 Oil Changes</li>
+                            <li class="mb-2">✓ 2 Tire Rotations</li>
+                            <li class="mb-2">✓ Brake Inspection</li>
+                            <li class="mb-2">✓ Full Diagnostics</li>
+                            <li class="mb-2">✓ Priority Service</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-light mt-3">Select Plan</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card pricing-card h-100 p-4 text-center">
+                        <h4 class="fw-bold">Elite</h4>
+                        <h2 class="display-4 fw-bold text-primary">$999</h2>
+                        <p class="text-muted">per year</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">✓ Unlimited Oil Changes</li>
+                            <li class="mb-2">✓ 4 Tire Rotations</li>
+                            <li class="mb-2">✓ Free Detailing (2x)</li>
+                            <li class="mb-2">✓ 24/7 Roadside Assistance</li>
+                            <li class="mb-2">✓ Loaner Vehicle</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-outline-primary mt-3">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-4">Ready to Get Started?</h2>
+            <p class="lead mb-4">Contact us today to schedule your service appointment or learn more about our offerings.</p>
+            <a href="contact.html" class="btn btn-primary btn-lg me-3">
+                <i class="bi bi-calendar-check"></i> Book Appointment
+            </a>
+            <a href="tel:+15551234567" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-telephone"></i> Call Us
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 footer-main">
+        <div class="container text-center">
+            <p>&copy; 2025 Velarion. All rights reserved.</p>
+            <p>Contact: info@velarion.com | +1 (555) 123-4567</p>
+            <div>
+                <a href="#" class="text-white me-3">Facebook</a>
+                <a href="#" class="text-white me-3">Instagram</a>
+                <a href="#" class="text-white">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ========================================
+        // SERVICES PAGE - JavaScript
+        // ========================================
+
+        $(document).ready(function() {
+            
+            // ========================================
+            // 1. THEME TOGGLE FUNCTIONALITY
+            // ========================================
+            
+            function loadTheme() {
+                const savedTheme = localStorage.getItem('velarionTheme');
+                if (savedTheme === 'dark') {
+                    $('body').addClass('dark-theme');
+                    $('#themeToggle').html('<i class="bi bi-sun-fill"></i>');
+                } else {
+                    $('body').removeClass('dark-theme');
+                    $('#themeToggle').html('<i class="bi bi-moon-fill"></i>');
+                }
+            }
+            
+            $('#themeToggle').on('click', function() {
+                $('body').toggleClass('dark-theme');
+                
+                if ($('body').hasClass('dark-theme')) {
+                    localStorage.setItem('velarionTheme', 'dark');
+                    $(this).html('<i class="bi bi-sun-fill"></i>');
+                } else {
+                    localStorage.setItem('velarionTheme', 'light');
+                    $(this).html('<i class="bi bi-moon-fill"></i>');
+                }
+            });
+            
+            loadTheme();
+            
+            
+            // ========================================
+            // 2. UPDATE FAVORITES COUNT
+            // ========================================
+            
+            function updateFavoritesCount() {
+                const favorites = JSON.parse(localStorage.getItem('velarionFavorites')) || [];
+                $('#favCount').text(favorites.length);
+            }
+            
+            updateFavoritesCount();
+            
+            
+            // ========================================
+            // 3. SERVICE CARD CLICK ANIMATION
+            // ========================================
+            
+            $('.service-card').on('click', function() {
+                $(this).addClass('border-primary');
+                setTimeout(() => {
+                    $(this).removeClass('border-primary');
+                }, 300);
+            });
+            
+            
+            // ========================================
+            // 4. FADE IN CARDS ON SCROLL
+            // ========================================
+            
+            $('.service-card, .pricing-card').css('opacity', '0').css('transform', 'translateY(20px)');
+            
+            $(window).on('scroll', function() {
+                $('.service-card, .pricing-card').each(function() {
+                    const cardTop = $(this).offset().top;
+                    const scrollTop = $(window).scrollTop();
+                    const windowHeight = $(window).height();
+                    
+                    if (scrollTop + windowHeight > cardTop + 100) {
+                        $(this).animate({
+                            opacity: 1,
+                            transform: 'translateY(0)'
+                        }, 600);
+                    }
+                });
+            });
+            
+            // Trigger once on load
+            $(window).trigger('scroll');
+            
+            
+            // ========================================
+            // 5. PRICING PLAN SELECTION
+            // ========================================
+            
+            $('.pricing-card .btn').on('click', function(e) {
+                const planName = $(this).closest('.pricing-card').find('h4').text();
+                const planPrice = $(this).closest('.pricing-card').find('.display-4').text();
+                
+                // Save selected plan to localStorage
+                localStorage.setItem('selectedPlan', JSON.stringify({
+                    name: planName,
+                    price: planPrice
+                }));
+            });
+            
+        });
+    </script>
+</body>
+</html>

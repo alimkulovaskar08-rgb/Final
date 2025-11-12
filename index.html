@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velarion – Premium Automotive Group</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* ========================================
+           GENERAL STYLES
+           ======================================== */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #000;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-color: #ffffff;
+        }
+
+        /* ========================================
+           DARK THEME STYLES
+           ======================================== */
+        body.dark-theme {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        body.dark-theme .bg-light {
+            background-color: #2d2d2d !important;
+        }
+
+        body.dark-theme .section-bg {
+            background-color: #2d2d2d !important;
+        }
+
+        body.dark-theme .navbar-light {
+            background-color: #2d2d2d !important;
+        }
+
+        body.dark-theme .navbar-light .navbar-brand,
+        body.dark-theme .navbar-light .nav-link {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme .card {
+            background-color: #2d2d2d;
+            color: #ffffff;
+            border-color: #444;
+        }
+
+        body.dark-theme .model-card:hover,
+        body.dark-theme .service-card:hover {
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+
+        body.dark-theme .footer-main {
+            background-color: #0d0d0d !important;
+        }
+
+        body.dark-theme .btn-dark {
+            background-color: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        body.dark-theme .btn-dark:hover {
+            background-color: #e0e0e0;
+            border-color: #e0e0e0;
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero .overlay {
+            background-color: rgba(0,0,0,0.5);
+            padding: 50px;
+            border-radius: 10px;
+        }
+
+        /* ========================================
+           CARD HOVER EFFECTS
+           ======================================== */
+        .model-card, .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .model-card:hover, .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* ========================================
+           NAVBAR BRAND
+           ======================================== */
+        .navbar-brand {
+            font-size: 1.8rem;
+        }
+
+        /* ========================================
+           THEME TOGGLE BUTTON
+           ======================================== */
+        #themeToggle {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        #themeToggle:hover {
+            transform: rotate(20deg);
+        }
+
+        body.dark-theme #themeToggle {
+            background-color: #ffd700;
+            border-color: #ffd700;
+            color: #000;
+        }
+
+        /* ========================================
+           FAVORITES BADGE
+           ======================================== */
+        #favCount {
+            font-size: 0.7rem;
+        }
+
+        /* ========================================
+           ADD TO FAVORITES BUTTON
+           ======================================== */
+        .add-to-favorites {
+            transition: all 0.3s ease;
+        }
+
+        .add-to-favorites:hover {
+            transform: scale(1.05);
+        }
+
+        .add-to-favorites.active {
+            background-color: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .add-to-favorites.active i {
+            animation: heartBeat 0.5s;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1.1); }
+            75% { transform: scale(1.2); }
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .hero {
+                height: 60vh !important;
+            }
+            
+            .hero .overlay h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ========================================
+           SMOOTH TRANSITIONS
+           ======================================== */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-light border-bottom header-main">
+        <nav class="navbar navbar-expand-lg navbar-light container">
+            <a class="navbar-brand fw-bold" href="index.html">Velarion</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="models.html">Models</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="favorites.html">
+                            <i class="bi bi-heart-fill"></i> Favorites <span id="favCount" class="badge bg-danger">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <button id="themeToggle" class="btn btn-outline-secondary btn-sm ms-2">
+                            <i class="bi bi-moon-fill"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero text-center text-white d-flex align-items-center justify-content-center" style="height: 90vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1600') no-repeat center center/cover;">
+        <div class="overlay p-4">
+            <h1 class="display-4 fw-bold">Luxury in Motion</h1>
+            <p class="lead">Discover the ultimate driving experience with Velarion</p>
+            <a href="models.html" class="btn btn-dark btn-lg mt-3">Explore 18 Models</a>
+        </div>
+    </section>
+
+    <!-- About Snippet -->
+    <section class="py-5 bg-light section-bg">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">About Velarion</h2>
+            <p class="lead">Velarion – Premium Automotive Group. We bring you the most luxurious cars with unparalleled service and innovation. Your journey starts here.</p>
+        </div>
+    </section>
+
+    <!-- Featured Models -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">Featured Models</h2>
+            <div class="row g-4" id="featuredModels">
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card model-card h-100">
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600" class="card-img-top" alt="Model 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Velarion X1</h5>
+                            <p class="card-text small">Luxury sedan with cutting-edge technology.</p>
+                            <p class="fw-bold text-primary">$85,000</p>
+                            <button class="btn btn-outline-danger btn-sm add-to-favorites w-100" data-id="1" data-name="Velarion X1" data-price="85000" data-image="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600">
+                                <i class="bi bi-heart"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card model-card h-100">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600" class="card-img-top" alt="Model 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Velarion Sport</h5>
+                            <p class="card-text small">High-performance for thrill seekers.</p>
+                            <p class="fw-bold text-primary">$120,000</p>
+                            <button class="btn btn-outline-danger btn-sm add-to-favorites w-100" data-id="2" data-name="Velarion Sport" data-price="120000" data-image="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600">
+                                <i class="bi bi-heart"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card model-card h-100">
+                        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600" class="card-img-top" alt="Model 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Velarion SUV</h5>
+                            <p class="card-text small">Spacious and perfect for adventures.</p>
+                            <p class="fw-bold text-primary">$95,000</p>
+                            <button class="btn btn-outline-danger btn-sm add-to-favorites w-100" data-id="3" data-name="Velarion SUV" data-price="95000" data-image="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600">
+                                <i class="bi bi-heart"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card model-card h-100">
+                        <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=600" class="card-img-top" alt="Model 4">
+                        <div class="card-body">
+                            <h5 class="card-title">Velarion Thunder</h5>
+                            <p class="card-text small">Track-ready performance machine.</p>
+                            <p class="fw-bold text-primary">$150,000</p>
+                            <button class="btn btn-outline-danger btn-sm add-to-favorites w-100" data-id="5" data-name="Velarion Thunder" data-price="150000" data-image="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=600">
+                                <i class="bi bi-heart"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card model-card h-100">
+                        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600" class="card-img-top" alt="Model 5">
+                        <div class="card-body">
+                            <h5 class="card-title">Velarion E-Vision</h5>
+                            <p class="card-text small">All-electric with 400-mile range.</p>
+                            <p class="fw-bold text-primary">$98,000</p>
+                            <button class="btn btn-outline-danger btn-sm add-to-favorites w-100" data-id="7" data-name="Velarion E-Vision" data-price="98000" data-image="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600">
+                                <i class="bi bi-heart"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card model-card h-100">
+                        <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=600" class="card-img-top" alt="Model 6">
+                        <div class="card-body">
+                            <h5 class="card-title">Velarion E-Sport</h5>
+                            <p class="card-text small">Electric sports with 600 HP.</p>
+                            <p class="fw-bold text-primary">$135,000</p>
+                            <button class="btn btn-outline-danger btn-sm add-to-favorites w-100" data-id="8" data-name="Velarion E-Sport" data-price="135000" data-image="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=600">
+                                <i class="bi bi-heart"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card model-card h-100">
+                        <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600" class="card-img-top" alt="Model 7">
+                        <div class="card-body">
+                            <h5 class="card-title">Velarion Prestige</h5>
+                            <p class="card-text small">Pinnacle of luxury and refinement.</p>
+                            <p class="fw-bold text-primary">$125,000</p>
+                            <button class="btn btn-outline-danger btn-sm add-to-favorites w-100" data-id="10" data-name="Velarion Prestige" data-price="125000" data-image="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600">
+                                <i class="bi bi-heart"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                    <div class="card model-card h-100">
+                        <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=600" class="card-img-top" alt="Model 8">
+                        <div class="card-body">
+                            <h5 class="card-title">Velarion Apex</h5>
+                            <p class="card-text small">Limited edition 750 HP hypercar.</p>
+                            <p class="fw-bold text-primary">$175,000</p>
+                            <button class="btn btn-outline-danger btn-sm add-to-favorites w-100" data-id="11" data-name="Velarion Apex" data-price="175000" data-image="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=600">
+                                <i class="bi bi-heart"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="models.html" class="btn btn-primary btn-lg">View All 18 Models</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="py-5 bg-light section-bg">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-5">Our Services</h2>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6 col-12">
+                    <div class="card service-card h-100 p-3">
+                        <h5 class="card-title">Premium Maintenance</h5>
+                        <p class="card-text">Expert care to keep your vehicle in pristine condition.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 col-12">
+                    <div class="card service-card h-100 p-3">
+                        <h5 class="card-title">Custom Upgrades</h5>
+                        <p class="card-text">Tailor your car with exclusive modifications and features.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 col-12">
+                    <div class="card service-card h-100 p-3">
+                        <h5 class="card-title">Luxury Rentals</h5>
+                        <p class="card-text">Experience our vehicles on special occasions or test drives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact Snippet -->
+    <section class="py-5 text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-4">Get in Touch</h2>
+            <p class="lead mb-4">Have questions or want to book a test drive? Contact us today.</p>
+            <a href="contact.html" class="btn btn-dark btn-lg">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 footer-main">
+        <div class="container text-center">
+            <p>&copy; 2025 Velarion. All rights reserved.</p>
+            <p>Contact: info@velarion.com | +1 (555) 123-4567</p>
+            <div>
+                <a href="#" class="text-white me-3">Facebook</a>
+                <a href="#" class="text-white me-3">Instagram</a>
+                <a href="#" class="text-white">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ========================================
+        // VELARION - Main JavaScript File
+        // Features: Dark/Light Theme + Local Storage for Favorites
+        // ========================================
+
+        $(document).ready(function(){
+            
+            // ========================================
+            // 1. THEME TOGGLE FUNCTIONALITY
+            // ========================================
+            
+            // Load saved theme from Local Storage
+            function loadTheme() {
+                const savedTheme = localStorage.getItem('velarionTheme');
+                if (savedTheme === 'dark') {
+                    $('body').addClass('dark-theme');
+                    $('#themeToggle').html('<i class="bi bi-sun-fill"></i>');
+                } else {
+                    $('body').removeClass('dark-theme');
+                    $('#themeToggle').html('<i class="bi bi-moon-fill"></i>');
+                }
+            }
+            
+            // Toggle theme on button click
+            $('#themeToggle').on('click', function() {
+                $('body').toggleClass('dark-theme');
+                
+                // Save theme preference to Local Storage
+                if ($('body').hasClass('dark-theme')) {
+                    localStorage.setItem('velarionTheme', 'dark');
+                    $(this).html('<i class="bi bi-sun-fill"></i>');
+                } else {
+                    localStorage.setItem('velarionTheme', 'light');
+                    $(this).html('<i class="bi bi-moon-fill"></i>');
+                }
+            });
+            
+            // Initialize theme on page load
+            loadTheme();
+            
+            
+            // ========================================
+            // 2. FAVORITES FUNCTIONALITY (Local Storage)
+            // ========================================
+            
+            // Get favorites from Local Storage
+            function getFavorites() {
+                const favorites = localStorage.getItem('velarionFavorites');
+                return favorites ? JSON.parse(favorites) : [];
+            }
+            
+            // Save favorites to Local Storage
+            function saveFavorites(favorites) {
+                localStorage.setItem('velarionFavorites', JSON.stringify(favorites));
+                updateFavoritesCount();
+            }
+            
+            // Update favorites count badge
+            function updateFavoritesCount() {
+                const favorites = getFavorites();
+                $('#favCount').text(favorites.length);
+                
+                // Update button states
+                updateFavoriteButtons();
+            }
+            
+            // Update favorite button states based on saved favorites
+            function updateFavoriteButtons() {
+                const favorites = getFavorites();
+                const favoriteIds = favorites.map(fav => fav.id);
+                
+                $('.add-to-favorites').each(function() {
+                    const carId = $(this).data('id').toString();
+                    if (favoriteIds.includes(carId)) {
+                        $(this).addClass('active');
+                        $(this).html('<i class="bi bi-heart-fill"></i> Remove');
+                    } else {
+                        $(this).removeClass('active');
+                        $(this).html('<i class="bi bi-heart"></i> Add');
+                    }
+                });
+            }
+            
+            // Add/Remove from favorites
+            $('.add-to-favorites').on('click', function() {
+                const carId = $(this).data('id').toString();
+                const carName = $(this).data('name');
+                const carPrice = $(this).data('price');
+                const carImage = $(this).data('image');
+                
+                let favorites = getFavorites();
+                const existingIndex = favorites.findIndex(fav => fav.id === carId);
+                
+                if (existingIndex > -1) {
+                    // Remove from favorites
+                    favorites.splice(existingIndex, 1);
+                    $(this).removeClass('active');
+                    $(this).html('<i class="bi bi-heart"></i> Add');
+                    showNotification('Removed from Favorites', 'danger');
+                } else {
+                    // Add to favorites
+                    favorites.push({
+                        id: carId,
+                        name: carName,
+                        price: carPrice,
+                        image: carImage
+                    });
+                    $(this).addClass('active');
+                    $(this).html('<i class="bi bi-heart-fill"></i> Remove');
+                    showNotification('Added to Favorites!', 'success');
+                }
+                
+                saveFavorites(favorites);
+            });
+            
+            // Initialize favorites count and button states
+            updateFavoritesCount();
+            
+            
+            // ========================================
+            // 3. NOTIFICATION SYSTEM
+            // ========================================
+            
+            function showNotification(message, type) {
+                // Remove existing notifications
+                $('.notification-toast').remove();
+                
+                // Create notification
+                const notification = $(`
+                    <div class="notification-toast alert alert-${type} alert-dismissible fade show position-fixed" 
+                         style="top: 80px; right: 20px; z-index: 9999; min-width: 250px;" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `);
+                
+                $('body').append(notification);
+                
+                // Auto-remove after 3 seconds
+                setTimeout(function() {
+                    notification.fadeOut(function() {
+                        $(this).remove();
+                    });
+                }, 3000);
+            }
+            
+            
+            // ========================================
+            // 4. HERO FADE-IN EFFECT
+            // ========================================
+            
+            $('.hero').hide().fadeIn(2000);
+            
+            
+            // ========================================
+            // 5. SMOOTH SCROLL FOR LINKS
+            // ========================================
+            
+            $('a[href^="#"]').on('click', function(e) {
+                e.preventDefault();
+                const target = $(this.getAttribute('href'));
+                if (target.length) {
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 80
+                    }, 1000);
+                }
+            });
+            
+        });
+    </script>
+</body>
+</html>
